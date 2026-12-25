@@ -12,8 +12,8 @@ const SELECTORS = {
   DATA_BUTTON: 'one-button[slot="action"]',
   DATA_TEXT: 'one-text',
   COOKIE_ACCEPT: '::-p-aria([name="Akzeptieren"][role="button"])',
-  USERNAME_FIELD: '::-p-aria([name="Rufnummer"])',
-  PASSWORD_FIELD: '::-p-aria([name="Passwort"])',
+  USERNAME_FIELD: 'input[autocomplete="username"]',
+  PASSWORD_FIELD: 'input[autocomplete="current-password"]',
   LOGIN_BUTTON: '::-p-aria([name="Anmelden"][role="button"])'
 } as const;
 
