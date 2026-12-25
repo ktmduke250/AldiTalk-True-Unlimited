@@ -165,6 +165,7 @@ const startMainLoop = async (): Promise<void> => {
 };
 
 // Start the application
-startMainLoop().catch(error => {
-  console.error('Fatal error in main loop:', error);
+executeAutomation().catch(error => {
+  console.error('Automation failed:', error);
+  process.exitCode = 1;
 });
