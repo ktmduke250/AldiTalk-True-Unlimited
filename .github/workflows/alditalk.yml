@@ -1,0 +1,26 @@
+name: ALDI TALK Bot
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  alditalk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm install
+      - run: npx puppeteer browsers install chrome
+      - run: npm run build
+      - run: node dist/index.js
+        env:
+          USERNAME: ${{ secrets.ALDITALK_USERNAME }}
+          PASSWORD: ${{ secrets.ALDITALK_PASSWORD }}
