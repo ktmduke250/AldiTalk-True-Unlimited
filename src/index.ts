@@ -79,7 +79,18 @@ const performLogin = async (page: Page): Promise<void> => {
   }
 
   console.log('Login page URL:', page.url());
+const inputs = await page.$$eval('input', elements =>
+  elements.map(input => ({
+    type: input.type,
+    name: input.name,
+    id: input.id,
+    autocomplete: input.autocomplete,
+    placeholder: input.placeholder,
+    ariaLabel: input.getAttribute('aria-label')
+  }))
+);
 
+console.log('Available inputs:', JSON.stringify(inputs));
   console.log('Checking username field...');
   await page.locator(SELECTORS.USERNAME_FIELD).fill(USERNAME);
   console.log('Username field filled successfully');
