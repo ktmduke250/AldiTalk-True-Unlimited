@@ -78,18 +78,21 @@ const performLogin = async (page: Page): Promise<void> => {
     throw new Error('Username or password not found in environment variables');
   }
 
-  console.log(`Logging in with username: ${USERNAME}`);
+  console.log('Login page URL:', page.url());
 
+  console.log('Checking username field...');
   await page.locator(SELECTORS.USERNAME_FIELD).fill(USERNAME);
-  await wait(TIMEOUTS.SHORT_WAIT);
+  console.log('Username field filled successfully');
 
+  console.log('Checking password field...');
   await page.locator(SELECTORS.PASSWORD_FIELD).fill(PASSWORD);
-  await wait(TIMEOUTS.SHORT_WAIT);
+  console.log('Password field filled successfully');
 
+  console.log('Clicking login button...');
   await page.locator(SELECTORS.LOGIN_BUTTON).click();
-  await wait(TIMEOUTS.SHORT_WAIT);
 
   console.log('Login submitted');
+  await wait(TIMEOUTS.SHORT_WAIT);
 };
 
 const findDataVolumeButton = async (page: Page) => {
